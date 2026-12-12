@@ -1,0 +1,30 @@
+<main class="team-page">
+    <section class="team-hero">
+        <span class="eyebrow">The people behind our purpose</span>
+        <h1>Meet Our Team</h1>
+        <p>Dedicated professionals working together to support every individual's journey.</p>
+    </section>
+
+    <section class="team-section" aria-labelledby="team-heading">
+        <div class="section-heading">
+            <span class="eyebrow">Our people</span>
+            <h2 id="team-heading">Board &amp; Team Members</h2>
+            <p>Experienced leadership and committed specialists at Divyang Care Rainbow Foundation.</p>
+        </div>
+
+        <div class="team-grid">
+            <article class="member-card" *ngFor="let member of members">
+                <div class="portrait-wrap">
+                    <img [src]="member.image" [alt]="member.imageAlt" loading="lazy">
+                </div>
+                <div class="member-info">
+                    <h3>{{ member.name }}</h3>
+                    <p class="designation">{{ member.designation }}</p>
+                    <p class="qualification" *ngIf="member.qualification">{{ member.qualification }}</p>
+                </div>
+            </article>
+        </div>
+    </section>
+    <div class="page-actions"><a routerLink="/contact" class="action-btn">Talk to Our Team<i
+                class="bi bi-arrow-right"></i></a></div>
+</main>

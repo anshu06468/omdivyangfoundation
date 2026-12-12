@@ -1,0 +1,24 @@
+:root {
+  --ink: #18345c;
+  --text: #52677e;
+  --purple: #7c4dcc;
+  --purple-dark: #6337b3;
+  --coral: #ff6b7a;
+  --teal: #20b8a6;
+  --yellow: #ffc857;
+  --sky: #55b7e6;
+  --soft-purple: #f4effc;
+  --soft-coral: #fff0f2;
+  --soft-teal: #e8f8f5;
+  --soft-yellow: #fff7dc;
+  --line: #e8edf4;
+  --surface: #fbfcff;
+}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:'DM Sans',sans-serif;color:var(--text);background:#fff}
+h1,h2,h3,h4{font-family:Manrope,sans-serif}
+.container{width:min(1180px,100%);margin:0 auto;padding-left:20px;padding-right:20px}
+button,a{-webkit-tap-highlight-color:transparent}
+::selection{background:#ffe0e4;color:var(--ink)}
