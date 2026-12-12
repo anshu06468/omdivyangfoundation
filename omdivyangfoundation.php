@@ -10,14 +10,31 @@ if ( ! defined( 'ABSPATH' ) ) { exit; }
 define( 'DCR_ANGULAR_PLUGIN_DIR', plugin_dir_path( __FILE__ ) );
 define( 'DCR_ANGULAR_ASSETS_DIR', DCR_ANGULAR_PLUGIN_DIR . 'assets/' );
 
+
 function dcr_angular_register_rewrites() {
-    add_rewrite_rule( '^assets/(.+)$', 'index.php?dcr_angular_asset=$matches[1]', 'top' );
+
+    // Route the homepage to Angular
     add_rewrite_rule(
-        '^(?!wp-admin(?:/|$)|wp-login\.php$|wp-json(?:/|$)|wp-content(?:/|$)|wp-includes(?:/|$)|wp-cron\.php$|xmlrpc\.php$|robots\.txt$|favicon\.ico$)(.*)$',
+        '^$',
+        'index.php?dcr_angular_app=1',
+        'top'
+    );
+
+    // Route Angular assets
+    add_rewrite_rule(
+        '^assets/(.+)$',
+        'index.php?dcr_angular_asset=$matches[1]',
+        'top'
+    );
+
+    // Route Angular application pages
+    add_rewrite_rule(
+        '^(?!wp-admin(?:/|$)|wp-login\.php$|wp-json(?:/|$)|wp-content(?:/|$)|wp-includes(?:/|$)|wp-cron\.php$|xmlrpc\.php$|robots\.txt$|favicon\.ico$)(.+)$',
         'index.php?dcr_angular_app=1',
         'top'
     );
 }
+
 add_action( 'init', 'dcr_angular_register_rewrites' );
 
 function dcr_angular_query_vars( $vars ) {
